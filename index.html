@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Template de prompt — Tati Redatora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --surface: #181818;
+    --surface2: #222222;
+    --border: rgba(255,255,255,0.08);
+    --border-hover: rgba(255,255,255,0.16);
+    --text: #e8e4dc;
+    --text-muted: #888;
+    --text-faint: #555;
+    --accent: #c9a96e;
+    --accent-dim: rgba(201,169,110,0.12);
+    --accent-dim2: rgba(201,169,110,0.06);
+    --purple: #9b8cff;
+    --purple-dim: rgba(155,140,255,0.1);
+    --radius: 8px;
+    --radius-lg: 12px;
+    --mono: 'DM Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    font-weight: 400;
+  }
+
+  .logo span {
+    color: var(--text-muted);
+    font-weight: 300;
+  }
+
+  .badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-faint);
+    letter-spacing: 0.06em;
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  main {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 40px 80px;
+  }
+
+  .page-title {
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+
+  .page-title em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .page-sub {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 48px;
+    line-height: 1.6;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0;
+  }
+
+  .tab {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+    padding: 8px 16px 10px;
+    cursor: pointer;
+    letter-spacing: 0.04em;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.15s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+
+  .tab:hover { color: var(--text-muted); }
+  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .field { margin-bottom: 20px; }
+
+  .field label {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 12px;
+    font-family: var(--mono);
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+
+  .field label .hint {
+    font-size: 11px;
+    color: var(--text-faint);
+    font-weight: 300;
+  }
+
+  input[type=text], input[type=url], textarea {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 300;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.15s;
+    line-height: 1.6;
+  }
+
+  input[type=text]:focus, input[type=url]:focus, textarea:focus {
+    border-color: var(--border-hover);
+    background: var(--surface2);
+  }
+
+  textarea { resize: vertical; }
+
+  .row2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .tom-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tom-btn {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 7px 16px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--text-faint);
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    transition: all 0.15s;
+  }
+
+  .tom-btn:hover { border-color: var(--border-hover); color: var(--text-muted); }
+
+  .tom-btn.active {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 32px 0;
+  }
+
+  .btn-gerar {
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    padding: 11px 28px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--accent-dim);
+    color: var(--accent);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-gerar:hover {
+    background: rgba(201,169,110,0.2);
+  }
+
+  .result-wrap { margin-top: 32px; }
+
+  .result-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-faint);
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .btn-copy {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    padding: 5px 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--text-faint);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-copy:hover { color: var(--text-muted); border-color: var(--border-hover); }
+  .btn-copy.ok { color: var(--accent); border-color: var(--accent); }
+
+  .result-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px 22px;
+    font-size: 13.5px;
+    font-family: var(--mono);
+    font-weight: 300;
+    color: var(--text);
+    line-height: 1.8;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .hl {
+    color: var(--accent);
+    background: var(--accent-dim2);
+    border-radius: 3px;
+    padding: 0 3px;
+  }
+
+  .hl-purple {
+    color: var(--purple);
+    background: var(--purple-dim);
+    border-radius: 3px;
+    padding: 0 3px;
+  }
+
+  .section-key {
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+
+  /* Tab: Meus templates */
+  .saved-list { display: flex; flex-direction: column; gap: 10px; }
+
+  .saved-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: border-color 0.15s;
+  }
+
+  .saved-card:hover { border-color: var(--border-hover); }
+
+  .saved-card-name {
+    font-size: 14px;
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  .saved-card-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-faint);
+    margin-top: 3px;
+  }
+
+  .saved-actions { display: flex; gap: 8px; }
+
+  .btn-sm {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 5px 12px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--text-faint);
+    cursor: pointer;
+    transition: all 0.15s;
+    letter-spacing: 0.03em;
+  }
+
+  .btn-sm:hover { color: var(--text-muted); border-color: var(--border-hover); }
+  .btn-sm.danger:hover { color: #e06c6c; border-color: #e06c6c; }
+
+  .empty-msg {
+    font-size: 13px;
+    color: var(--text-faint);
+    font-family: var(--mono);
+    padding: 24px 0;
+    text-align: center;
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-lg);
+    letter-spacing: 0.03em;
+  }
+
+  .save-row {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 16px;
+  }
+
+  .save-row input {
+    flex: 1;
+    font-size: 13px;
+  }
+
+  .btn-save {
+    font-family: var(--mono);
+    font-size: 12px;
+    padding: 10px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+
+  .btn-save:hover { border-color: var(--border-hover); color: var(--text); }
+
+  @media (max-width: 600px) {
+    main { padding: 32px 20px 60px; }
+    header { padding: 16px 20px; }
+    .row2 { grid-template-columns: 1fr; }
+    .page-title { font-size: 22px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">tati<span>.</span>prompts</div>
+  <div class="badge">v1.0</div>
+</header>
+
+<main>
+  <h1 class="page-title">Gerador de <em>prompts</em><br>para reotimização</h1>
+  <p class="page-sub">Preencha os campos, gere o bloco de informações e copie direto para o Claude.</p>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('gerar', this)">Preencher</button>
+    <button class="tab" onclick="switchTab('templates', this)">Meus templates</button>
+  </div>
+
+  <!-- TAB: GERAR -->
+  <div id="tab-gerar" class="tab-content active">
+
+    <div class="field">
+      <label>PALAVRA-CHAVE PRINCIPAL</label>
+      <input type="text" id="kw_principal" placeholder="Ex: conta fios têxtil" />
+    </div>
+
+    <div class="field">
+      <label>PALAVRAS-CHAVE SECUNDÁRIAS <span class="hint">— uma por linha</span></label>
+      <textarea id="kw_secundarias" rows="5" placeholder="lupa conta fios&#10;densidade de fios&#10;contador de fios têxtil&#10;densidade de trama e urdume&#10;medidor de comprimento de fio"></textarea>
+    </div>
+
+    <div class="row2">
+      <div class="field">
+        <label>NOME DA EMPRESA</label>
+        <input type="text" id="empresa" placeholder="Ex: Texcontrol" />
+      </div>
+      <div class="field">
+        <label>URL DA PÁGINA ORIGINAL</label>
+        <input type="url" id="url" placeholder="https://..." />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>PÚBLICO-ALVO <span class="hint">— não será citado no texto</span></label>
+      <textarea id="publico" rows="3" placeholder="Ex: Profissionais da indústria têxtil, como engenheiros de qualidade..."></textarea>
+    </div>
+
+    <div class="field">
+      <label>TOM DE VOZ</label>
+      <div class="tom-group" id="tomGroup">
+        <button class="tom-btn active" onclick="selectTom(this)">Técnico e direto</button>
+        <button class="tom-btn" onclick="selectTom(this)">Consultivo</button>
+        <button class="tom-btn" onclick="selectTom(this)">Institucional</button>
+        <button class="tom-btn" onclick="selectTom(this)">Acessível</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label>OBSERVAÇÕES <span class="hint">— opcional</span></label>
+      <textarea id="obs" rows="2" placeholder="Ex: manter informações técnicas e normas; usar as palavras-chave em H2 e H3"></textarea>
+    </div>
+
+    <hr class="divider">
+
+    <button class="btn-gerar" onclick="gerarPrompt()">Gerar prompt →</button>
+
+    <div class="result-wrap" id="resultWrap" style="display:none">
+      <hr class="divider">
+      <div class="result-label">
+        <span>PROMPT GERADO</span>
+        <button class="btn-copy" id="copyBtn" onclick="copiar()">Copiar tudo</button>
+      </div>
+      <div class="result-box" id="resultBox"></div>
+
+      <div class="save-row">
+        <input type="text" id="saveNome" placeholder="Nome para salvar este template (ex: Texcontrol - conta fios)" />
+        <button class="btn-save" onclick="salvarTemplate()">Salvar template</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TAB: TEMPLATES SALVOS -->
+  <div id="tab-templates" class="tab-content">
+    <div id="savedList"></div>
+  </div>
+
+</main>
+
+<script>
+let tomSelecionado = 'Técnico e direto';
+let rawGerado = '';
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'templates') renderSaved();
+}
+
+function selectTom(btn) {
+  document.querySelectorAll('.tom-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  tomSelecionado = btn.textContent;
+}
+
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function tomsFormatado(tom) {
+  const opts = ['Técnico e direto','Consultivo','Institucional','Acessível'];
+  return opts.map(o => (o === tom ? `[X] ${o}` : `[ ] ${o}`)).join('  ');
+}
+
+function gerarPrompt() {
+  const kp = document.getElementById('kw_principal').value.trim() || '[palavra-chave principal]';
+  const ks = document.getElementById('kw_secundarias').value.trim();
+  const empresa = document.getElementById('empresa').value.trim() || '[empresa]';
+  const url = document.getElementById('url').value.trim() || '[URL]';
+  const publico = document.getElementById('publico').value.trim() || '[descrever público-alvo]';
+  const obs = document.getElementById('obs').value.trim();
+  const tom = tomSelecionado;
+
+  const ksLinhas = ks ? ks.split('\n').filter(l => l.trim()).map(l => `\n- ${l.trim()}`).join('') : '\n- [adicionar palavras-chave secundárias]';
+  const tomStr = tomsFormatado(tom);
+  const obsStr = obs ? `\n\nObservação: ${obs}` : '';
+
+  rawGerado = `📄 Informações para preencher\n\nPalavra-chave principal: ${kp}\nPalavras-chave secundárias:${ksLinhas}\n\nPúblico-alvo: ${publico}\n\nNome da empresa: ${empresa}\n\nURL da página original: ${url}\n\nTom de voz: ${tomStr}${obsStr}`;
+
+  const ksHTML = ks ? ks.split('\n').filter(l=>l.trim()).map(l=>`\n<span class="hl-purple">- ${esc(l.trim())}</span>`).join('') : '\n- [adicionar palavras-chave secundárias]';
+
+  const html = `<span class="section-key">📄 Informações para preencher</span>
+
+<span class="section-key">Palavra-chave principal:</span> <span class="hl">${esc(kp)}</span>
+<span class="section-key">Palavras-chave secundárias:</span>${ksHTML}
+
+<span class="section-key">Público-alvo:</span> ${esc(publico)}
+
+<span class="section-key">Nome da empresa:</span> <span class="hl">${esc(empresa)}</span>
+
+<span class="section-key">URL da página original:</span> <span class="hl">${esc(url)}</span>
+
+<span class="section-key">Tom de voz:</span> ${esc(tomStr)}${obs ? `\n\n<span class="section-key">Observação:</span> ${esc(obs)}` : ''}`;
+
+  document.getElementById('resultBox').innerHTML = html;
+  document.getElementById('resultWrap').style.display = 'block';
+  document.getElementById('copyBtn').className = 'btn-copy';
+  document.getElementById('copyBtn').textContent = 'Copiar tudo';
+  document.getElementById('saveNome').value = '';
+  window.scrollTo({ top: document.getElementById('resultWrap').offsetTop - 20, behavior: 'smooth' });
+}
+
+function copiar() {
+  if (!rawGerado) return;
+  navigator.clipboard.writeText(rawGerado).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = 'Copiado!';
+    btn.classList.add('ok');
+    setTimeout(() => { btn.textContent = 'Copiar tudo'; btn.classList.remove('ok'); }, 2000);
+  });
+}
+
+// Templates salvos via localStorage
+function getTemplates() {
+  try { return JSON.parse(localStorage.getItem('tati_prompts') || '[]'); } catch { return []; }
+}
+
+function saveTemplates(arr) {
+  localStorage.setItem('tati_prompts', JSON.stringify(arr));
+}
+
+function salvarTemplate() {
+  const nome = document.getElementById('saveNome').value.trim();
+  if (!nome || !rawGerado) return;
+  const templates = getTemplates();
+  templates.unshift({
+    id: Date.now(),
+    nome,
+    raw: rawGerado,
+    data: new Date().toLocaleDateString('pt-BR'),
+    campos: {
+      kw_principal: document.getElementById('kw_principal').value.trim(),
+      kw_secundarias: document.getElementById('kw_secundarias').value.trim(),
+      empresa: document.getElementById('empresa').value.trim(),
+      url: document.getElementById('url').value.trim(),
+      publico: document.getElementById('publico').value.trim(),
+      obs: document.getElementById('obs').value.trim(),
+      tom: tomSelecionado
+    }
+  });
+  saveTemplates(templates);
+  document.getElementById('saveNome').value = '';
+  alert('Template salvo!');
+}
+
+function carregarTemplate(id) {
+  const templates = getTemplates();
+  const t = templates.find(x => x.id === id);
+  if (!t) return;
+  document.getElementById('kw_principal').value = t.campos.kw_principal || '';
+  document.getElementById('kw_secundarias').value = t.campos.kw_secundarias || '';
+  document.getElementById('empresa').value = t.campos.empresa || '';
+  document.getElementById('url').value = t.campos.url || '';
+  document.getElementById('publico').value = t.campos.publico || '';
+  document.getElementById('obs').value = t.campos.obs || '';
+  document.querySelectorAll('.tom-btn').forEach(b => {
+    b.classList.toggle('active', b.textContent === t.campos.tom);
+  });
+  tomSelecionado = t.campos.tom || 'Técnico e direto';
+  switchTab('gerar', document.querySelectorAll('.tab')[0]);
+  gerarPrompt();
+}
+
+function deletarTemplate(id) {
+  if (!confirm('Remover este template?')) return;
+  const templates = getTemplates().filter(x => x.id !== id);
+  saveTemplates(templates);
+  renderSaved();
+}
+
+function renderSaved() {
+  const templates = getTemplates();
+  const el = document.getElementById('savedList');
+  if (!templates.length) {
+    el.innerHTML = '<div class="empty-msg">nenhum template salvo ainda</div>';
+    return;
+  }
+  el.innerHTML = '<div class="saved-list">' + templates.map(t => `
+    <div class="saved-card">
+      <div>
+        <div class="saved-card-name">${esc(t.nome)}</div>
+        <div class="saved-card-meta">${esc(t.campos.empresa || '')} · ${esc(t.campos.kw_principal || '')} · ${t.data}</div>
+      </div>
+      <div class="saved-actions">
+        <button class="btn-sm" onclick="carregarTemplate(${t.id})">Carregar</button>
+        <button class="btn-sm danger" onclick="deletarTemplate(${t.id})">Remover</button>
+      </div>
+    </div>
+  `).join('') + '</div>';
+}
+</script>
+</body>
+</html>
