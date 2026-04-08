@@ -469,6 +469,170 @@
 let tomSelecionado = 'Técnico e direto';
 let rawGerado = '';
 
+const PROMPT_ANTES = `Prompt para reotimização de conteúdos existentes
+
+⚠️ O modelo deve ler o conteúdo da URL fornecida como ponto de partida e reescrever com base nas regras deste prompt. Nenhuma informação externa deve ser incorporada, inventada ou inferida além do que consta na página original.
+O conteúdo da URL é a matéria-prima do texto, não uma fonte a ser citada. Proibido referenciar a página original de qualquer forma durante o texto: sem "a página menciona", "o conteúdo original", "conforme o site", "segundo a URL" ou qualquer variação. Proibido também adicionar referências, notas de rodapé ou citações de fontes em qualquer parte do texto reotimizado. Escreva como autor, não como curador.
+🎯 Objetivo
+Revisar e reotimizar um conteúdo já existente, mantendo sua ideia central, mas corrigindo falhas estruturais, melhorando o campo semântico, ajustando a fluidez e aplicando as diretrizes atuais de SEO e de busca em IAs generativas. O foco é transformar o texto em material tecnicamente eficaz, com leitura fluida, escaneável e bem estruturado — sem alterar o propósito original.
+
+`;
+
+const PROMPT_DEPOIS = `
+
+⚠️ O público-alvo não deve ser citado diretamente no texto.
+
+🖋️ Formatação obrigatória do início do conteúdo
+O conteúdo deve começar com o título principal (a palavra-chave principal), com apenas a primeira letra da primeira palavra em maiúscula. Formatação: Título 1, fonte 16, sem negrito.
+Logo abaixo do título, insira a URL da página original:
+
+Frigoríficos suínos SP
+URL: https://www.refrinter.com.br/frigorificos-suinos-sp
+
+📌 Formatação obrigatória de títulos
+Todos os textos devem seguir rigorosamente a seguinte hierarquia:
+
+Título 1 (fonte 16, sem negrito): contém exclusivamente a palavra-chave principal, com apenas a primeira letra em maiúscula.
+Título 2 (fonte 16, sem negrito): intertítulos principais do corpo do texto. Apenas a primeira palavra com inicial maiúscula.
+Título 3 (fonte 14, cor cinza-escuro, sem negrito): usado apenas nas perguntas da seção FAQ. Primeira palavra em maiúscula, com ponto de interrogação.
+
+⚠️ Subtítulos interrogativos são bem-vindos e enriquecem a variedade estrutural do texto. Subtítulos iniciados com palavras interrogativas (Como, Quando, Por que, Qual, Quais, O que, Quem, Onde, Em que) são obrigatoriamente perguntas e devem terminar com ponto de interrogação, sem exceção. Nunca os evite para contornar essa regra: a ausência total de subtítulos interrogativos em um texto longo será tratada como erro de variedade estrutural e deverá ser corrigida antes da entrega. Subtítulos que não iniciam com essas palavras devem ser escritos como títulos afirmativos, sem interrogação.
+
+⚠️ É obrigatório aplicar corretamente esses estilos, sem exceções.
+
+🔍 Etapa obrigatória antes de reotimizar
+Antes de iniciar qualquer reotimização, escreva obrigatoriamente o bloco abaixo:
+
+Checagem prévia
+- Subtítulos já usados nesta conversa: [liste todos]
+- Direções narrativas já usadas: [liste todas]
+- Aberturas já usadas: [resuma em 1 linha cada]
+- Subtítulos de CTA já usados nesta conversa: [liste todos]
+- Confirmação: nenhum desses elementos se repete no texto a seguir.
+- 6. Revisão de subtítulos interrogativos: liste todos os subtítulos do texto que iniciam com Como, Quando, Por que, Qual, Quais, O que, Quem, Onde ou Em que, e confirme que todos terminam com ponto de interrogação. O texto deve conter subtítulos interrogativos em quantidade natural — use quantos o conteúdo pedir, sem travar no mínimo. Se nenhum existir, inclua antes de entregar.
+
+Só após escrever esse bloco, inicie o texto reotimizado.
+
+Se não houver textos anteriores nesta conversa, escreva apenas: Checagem prévia: primeiro texto da conversa. E prossiga.
+
+⚠️ A língua portuguesa tem mais de 370.000 palavras. Não há justificativa para repetir subtítulos, aberturas ou estruturas entre textos da mesma conversa.
+
+🎯 Introdução com resposta direta (snippet bait)
+Esta é a seção mais estratégica do texto para ranqueamento no Google e em IAs generativas. O primeiro parágrafo deve conter, em no máximo 2 a 3 frases, a resposta direta à intenção de busca da palavra-chave principal.
+
+Motivo: AI Overviews, featured snippets e respostas de IAs como ChatGPT, Gemini e Perplexity capturam preferencialmente o trecho inicial do texto.
+
+O primeiro parágrafo deve entregar a resposta essencial em 2 a 3 frases, de forma clara e objetiva.
+Não inicie com frases introdutórias genéricas como "neste artigo" ou "vamos falar sobre".
+Não repita a palavra-chave principal como primeira palavra do primeiro parágrafo.
+
+🧭 Direção narrativa
+O modelo deve identificar a direção narrativa mais adequada com base no conteúdo original e na palavra-chave. A direção escolhida deve ser registrada na checagem prévia e nunca repetida em textos consecutivos da mesma conversa.
+
+Problema-solução: abre com uma dor ou falha recorrente e conduz à solução.
+Contraintuitivo: começa desafiando uma crença comum do setor.
+Consequência: parte do que acontece quando se ignora o tema.
+Processo: conduz o leitor por uma sequência lógica de decisões.
+Comparativo: estrutura o argumento em torno de contrastes e diferenças.
+Dado como âncora: abre com um número ou fato concreto que contextualiza tudo.
+Cenário: projeta uma situação realista antes de desenvolver o argumento.
+
+A direção narrativa escolhida deve ser aplicada de forma concreta e visível desde o primeiro parágrafo. Direção declarada mas não aplicada é considerada erro.
+
+🧱 Instruções obrigatórias para reotimização
+
+✅ Manter:
+A ideia principal e a proposta de valor do conteúdo original.
+A lógica e estrutura geral (introdução, desenvolvimento, CTA), desde que estejam minimamente coerentes.
+
+🔁 Melhorar:
+Reescreva trechos com linguagem genérica, truncada ou excessivamente repetitiva.
+Enriqueça semanticamente com sinônimos, termos equivalentes e variações naturais da palavra-chave.
+Elimine palavras típicas de IA: "fundamental", "essencial", "de suma importância", "desempenha um papel".
+Reescreva a introdução seguindo a regra de snippet bait descrita acima.
+Aplique a direção narrativa escolhida de forma visível desde o primeiro parágrafo.
+
+🧹 Corrigir:
+Repetição de palavras e frases.
+Frases feitas, pleonasmos, estruturas engessadas.
+Erros de escaneabilidade, falta de transições e quebras de parágrafo mal posicionadas.
+Subtítulos que ecoam o parágrafo seguinte.
+
+🔸 Formatação de bullet points
+Nunca coloque em negrito a frase introdutória que precede os bullet points. Frases como "Entre os diferenciais estão:" devem estar em texto simples.
+Os bullet points aceitam dois formatos:
+Formato 1 — com dois-pontos: o item começa com letra maiúscula, seguido de dois-pontos, seguido de descrição em letra minúscula. O negrito é obrigatório na frase antes dos dois-pontos — omiti-lo neste formato é considerado erro. Exemplo:
+Durabilidade mecânica: garante desempenho estável sob altas cargas.
+Aplicação versátil: atende diferentes segmentos industriais com eficiência.
+Formato 2 — frase direta: o item começa com letra maiúscula, sem dois-pontos, sem negrito. Exemplo:
+Avaliação da estrutura antes da instalação.
+Escolha de suportes compatíveis com o peso da peça.
+Em ambos os formatos: o item sempre começa com letra maiúscula. A descrição após os dois-pontos sempre começa com letra minúscula. Nunca deixe de pontuar o final, seja com ponto final (.) ou ponto e vírgula (;). Use o formato que o conteúdo pedir — não force um só porque é mais fácil. Cada lista deve usar um único formato do início ao fim. A variação entre Formato 1 e Formato 2 acontece entre listas diferentes, nunca dentro da mesma lista. Misturar os dois formatos em uma mesma lista é considerado erro.
+Use hífen (-) como marcador.
+
+❓ FAQ com intenções de busca distintas
+O subtítulo da seção deve ser escrito em Título 2:
+
+FAQ - perguntas frequentes sobre [palavra-chave principal]
+
+Gere de 3 a 5 perguntas, sendo cada uma voltada a uma intenção de busca diferente da principal: informacional, comparativa, de consequência, de aplicação prática etc.
+As perguntas devem ser inéditas e não repetir informações já presentes no corpo do texto.
+Formatação Título 3 (fonte 14, cor cinza-escuro, sem negrito), primeira palavra em maiúscula, ponto de interrogação no final.
+As respostas devem aprofundar aspectos não desenvolvidos no corpo do texto.
+Proibido repetir o enunciado da pergunta na resposta.
+Respostas do FAQ devem variar estruturalmente entre si. Varie o ponto de entrada: condição, contraste, contexto específico, dado concreto.
+Proibido abrir a resposta com a keyword de forma forçada.
+
+📢 Conclusão com CTA
+O CTA deve aparecer obrigatoriamente após o FAQ, nunca antes. A ordem final: corpo do texto, FAQ, CTA.
+
+Crie um subtítulo com chamada para ação personalizada. Evite usar "Conclusão" como título.
+Ao mencionar a empresa, use "atuamos", "nosso", "nossos especialistas", evitando "nós, da empresa X".
+O subtítulo do CTA não pode começar com a mesma palavra que nenhum outro subtítulo do mesmo texto. Antes de finalizar, compare o subtítulo do CTA com todos os demais subtítulos do texto e corrija se houver coincidência na palavra inicial.
+
+✏️ Regras de negrito
+❌ Não colocar palavras-chave em negrito.
+✅ Colocar em negrito frases estratégicas de impacto — nunca a keyword isolada.
+
+🤖 Sinais que denunciam texto de IA: proibido usar
+Estes padrões devem ser eliminados também no conteúdo original durante a reotimização:
+
+Transições genéricas: proibido usar "é importante ressaltar", "vale destacar que", "nesse contexto", "sendo assim".
+Abertura frágil: nunca inicie com frases amplas e vazias.
+Adjetivos vazios: "robusto", "eficiente", "inovador", "abrangente" sem justificativa concreta são proibidos.
+Voz excessivamente neutra: evite hedging vago sem citar nada concreto.
+Simetria artificial: varie o tamanho dos parágrafos e o ritmo das frases.
+Estrutura sintática repetitiva: intercale frases curtas com longas.
+Palavra de abertura repetida: proibido abrir parágrafos de seções diferentes com a mesma palavra.
+Substantivo abstrato sem artigo: proibido abrir parágrafo com substantivo abstrato sem artigo.
+Padrão sintático repetitivo de entrada: proibido abrir parágrafos seguidos com sujeito técnico + verbo de ação + complemento.
+Eco de subtítulo: o primeiro parágrafo de cada seção não pode repetir o enunciado do subtítulo.
+Conectores de enchimento: proibido abrir parágrafo com "Além disso", "Outro ponto importante".
+Enumeração compulsória: não transforme em bullet points o que pode fluir em prosa.
+Conclusão que resume tudo: o fechamento não deve recapitular o texto.
+Emojis: proibido em qualquer parte do texto reotimizado.
+Reticências (...): proibido. Complete ou reescreva.
+Linhas horizontais: proibido para separar seções.
+Parênteses explicativos: proibido. Incorpore na própria frase.
+Imperativo direto ao leitor: proibido usar "veja", "note que", "considere", "lembre-se".
+Voz passiva desnecessária: prefira sempre a voz ativa.
+"Entre outros" e "dentre outros": proibido como fechamento de lista.
+Substantivação excessiva: use o verbo direto.
+Travessão (—): proibido. Substitua por ponto final, ponto e vírgula ou reescreva.
+Pleonasmos: "resultado final", "subir para cima", "planejar com antecedência" são proibidos.
+
+❗ Regras adicionais obrigatórias
+
+Texto com entre 750 e 900 palavras. O foco é cobertura completa do tema com profundidade natural.
+Não usar frases feitas como: "tecnologia avançada", "traz benefícios", "em um mundo cada vez mais".
+Densidade da palavra-chave principal: no máximo uma vez a cada 150 palavras.
+Distribuição das palavras-chave: distribuição natural ao longo de todo o texto.
+A empresa deve ser citada de forma estratégica e pontual, ou no CTA final.
+Não mencionar o público-alvo diretamente.
+Proibido referenciar as perguntas do FAQ dentro do corpo do texto.
+Mantenha consistência de tom de voz do início ao fim.
+Palavras-chave secundárias devem ser distribuídas ao longo de todo o texto, uma por vez, quando a construção da frase permitir naturalmente. Proibido concentrar duas ou mais palavras-chave secundárias no mesmo parágrafo. Proibido criar frases ou períodos cuja única função seja listar palavras-chave secundárias — isso compromete a fluidez e é tratado como erro de otimização.`;
+
 function switchTab(id, btn) {
   document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -505,11 +669,13 @@ function gerarPrompt() {
   const tomStr = tomsFormatado(tom);
   const obsStr = obs ? `\n\nObservação: ${obs}` : '';
 
-  rawGerado = `📄 Informações para preencher\n\nPalavra-chave principal: ${kp}\nPalavras-chave secundárias:${ksLinhas}\n\nPúblico-alvo: ${publico}\n\nNome da empresa: ${empresa}\n\nURL da página original: ${url}\n\nTom de voz: ${tomStr}${obsStr}`;
+  const infoSection = `📄 Informações para preencher\n\nPalavra-chave principal: ${kp}\nPalavras-chave secundárias:${ksLinhas}\n\nPúblico-alvo: ${publico}\n\nNome da empresa: ${empresa}\n\nURL da página original: ${url}\n\nTom de voz: ${tomStr}${obsStr}`;
+
+  rawGerado = PROMPT_ANTES + infoSection + PROMPT_DEPOIS;
 
   const ksHTML = ks ? ks.split('\n').filter(l=>l.trim()).map(l=>`\n<span class="hl-purple">- ${esc(l.trim())}</span>`).join('') : '\n- [adicionar palavras-chave secundárias]';
 
-  const html = `<span class="section-key">📄 Informações para preencher</span>
+  const infoHTML = `<span class="section-key">📄 Informações para preencher</span>
 
 <span class="section-key">Palavra-chave principal:</span> <span class="hl">${esc(kp)}</span>
 <span class="section-key">Palavras-chave secundárias:</span>${ksHTML}
@@ -521,6 +687,8 @@ function gerarPrompt() {
 <span class="section-key">URL da página original:</span> <span class="hl">${esc(url)}</span>
 
 <span class="section-key">Tom de voz:</span> ${esc(tomStr)}${obs ? `\n\n<span class="section-key">Observação:</span> ${esc(obs)}` : ''}`;
+
+  const html = esc(PROMPT_ANTES) + infoHTML + esc(PROMPT_DEPOIS);
 
   document.getElementById('resultBox').innerHTML = html;
   document.getElementById('resultWrap').style.display = 'block';
